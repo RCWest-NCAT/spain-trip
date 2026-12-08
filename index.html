@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spain 2026">
+<meta name="theme-color" content="#16328a">
+<title>Spain Trip 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical travel companion for five travelers and the families following along
+   IDEA: an Andalusian azulejo-tiled travel wallet: route card on top, tickets and stays below
+   PICTURE: tiled route map Madrid > Granada > Ronda > Seville > Madrid with "you are here" pin
+   COLOUR and TYPE: whitewash ground, cobalt tile blue dominant, saffron accent, terracotta support; Sora + Inter
+   LAYOUT: one column app, sticky tab bar, cards that stack on phones and pair on wide screens */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1330);--panel:light-dark(#f3f6fd,#141d44);--ink:light-dark(#121a33,#eef1fb);--mute:light-dark(#4b5677,#a9b3d6);
+--blue:light-dark(#16328a,#7f9cff);--blue2:light-dark(#1f47c4,#9cb3ff);--sun:#f2a900;--terra:light-dark(#b4492b,#ff9a7a);--line:light-dark(#d9e0f2,#26305e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px);color:#fff}h2{font-size:24px;margin-bottom:12px}h3{font-size:17px}
+a{color:var(--blue2)}
+.hero{background:#16328a;color:#fff;position:relative;overflow:hidden;padding:20px max(4vw,16px) 22px}
+.hero .tile{position:absolute;inset:0;opacity:.14;pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;max-width:1100px;margin:auto;align-items:center}
+.hero p{margin:8px 0 0;color:#dbe3ff}
+.now{margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px}
+.now b{color:var(--sun)}.now .big{font:700 22px/1.2 Sora,sans-serif;color:#fff;margin:4px 0}
+.map{width:100%;max-height:300px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{overflow-x:auto;scrollbar-width:none;display:flex;gap:4px;max-width:1100px;margin:auto;padding:6px max(3vw,10px)}
+nav button{flex:none;font:600 15px Inter,sans-serif;border:0;background:none;color:var(--mute);padding:10px 14px;border-radius:999px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+main{max-width:1100px;margin:auto;padding:20px max(4vw,14px) 80px}
+section[hidden]{display:none}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 12px;min-width:66px;min-height:56px;cursor:pointer;font:500 13px Inter,sans-serif}
+.days button b{display:block;font:700 18px Sora,sans-serif}
+.days button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.days button.today{box-shadow:inset 0 -4px 0 var(--sun)}
+.dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-end;margin:14px 0}
+.mute{color:var(--mute)}.small{font-size:14px}
+.wx{display:flex;gap:12px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 14px}
+.wx .t{font:700 22px Sora,sans-serif;white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tl .time{font:700 17px Sora,sans-serif;color:var(--blue2);white-space:nowrap}
+.tl .who{display:inline-block;font-size:13px;background:var(--panel);border-radius:6px;padding:1px 8px;margin:4px 6px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;background:color-mix(in srgb,var(--sun) 25%,transparent);color:var(--ink)}
+.idea{color:var(--terra);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--panel);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.card h3{margin-bottom:6px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:8px 0}
+.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--blue);color:var(--blue2);background:transparent;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--blue);color:#fff}
+.alert{border-left:5px solid var(--terra);background:var(--panel);padding:12px 14px;border-radius:10px;margin:12px 0}
+.sos{background:#b4202a;color:#fff;border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.sos .n{font:700 44px Sora,sans-serif}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+input,textarea,select{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+input:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.res{font:700 clamp(30px,8vw,48px) Sora,sans-serif;color:var(--blue2);margin:14px 0 4px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer;font:500 14px Inter,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}td.r,th.r{text-align:right;white-space:nowrap}
+footer{max-width:1100px;margin:auto;padding:0 max(4vw,14px) 40px;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.hero-in{grid-template-columns:1fr}.map{max-height:220px}.tl li{grid-template-columns:70px minmax(0,1fr)}.conv{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.pin{animation:p 1.8s ease-in-out infinite}@keyframes p{50%{r:11;opacity:.5}}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="tile" aria-hidden="true"><defs><pattern id="az" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M28 4l8 16 16 8-16 8-8 16-8-16-16-8 16-8z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="#f2a900"/><circle cx="0" cy="0" r="8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="56" cy="56" r="8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="56" cy="0" r="8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="0" cy="56" r="8" fill="none" stroke="#fff" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="url(#az)"/></svg>
+<div class="hero-in">
+<div>
+<h1>Spain, December 2026</h1>
+<p>Randy, Ronda, Cliff, Mary and Maddie · Dec 10 to 21 · Madrid, Granada, Ronda, Sevilla, Madrid</p>
+<div class="now" id="now" aria-live="polite"></div>
+</div>
+<svg class="map" id="map" viewBox="0 0 320 340" role="img" aria-label="Route map of the trip through Spain"></svg>
+</div>
+</header>
+<nav><div class="scroll" role="tablist" id="tabs"></div></nav>
+<main>
+<section id="v-schedule">
+<div class="days" id="days" aria-label="Trip days"></div>
+<div id="day"></div>
+</section>
+<section id="v-people" hidden><h2>Travelers</h2><div class="grid" id="people"></div></section>
+<section id="v-stays" hidden><h2>Lodging and car</h2><div class="grid" id="stays"></div></section>
+<section id="v-sights" hidden><h2>Excursions and sights</h2><p class="mute">Booked items carry reference numbers. Others are ideas for open days and are not reserved.</p><div class="grid" id="sights"></div></section>
+<section id="v-help" hidden>
+<h2>Emergency and help</h2>
+<div class="sos"><div><div class="n">112</div>Police, ambulance, fire anywhere in Spain. Free from any phone, English available.</div><a class="btn" style="border-color:#fff;color:#fff" href="tel:112">Call 112</a></div>
+<h3 style="margin:22px 0 10px">U.S. Embassy and consular offices</h3><div class="grid" id="consul"></div>
+<h3 style="margin:22px 0 10px">Hospitals near each stop (24-hour emergency, "Urgencias")</h3><div class="grid" id="hosp"></div>
+<div class="alert small">Phone numbers were checked against public listings in November 2026. Confirm with the hotel front desk on arrival; they can also call a taxi to the nearest Urgencias.</div>
+</section>
+<section id="v-tools" hidden>
+<h2>Currency converter</h2>
+<div class="card">
+<div class="conv">
+<div><label for="eur">Euros (€)</label><input id="eur" inputmode="decimal" value="50"></div>
+<button class="btn" id="swap" aria-label="Swap direction" style="margin-bottom:2px">⇄</button>
+<div><label for="usd">US dollars ($)</label><input id="usd" inputmode="decimal"></div>
+</div>
+<div class="res" id="res"></div>
+<div class="kv"><dt><label for="rate" style="margin:0">Rate, $ per €1</label></dt><dd><input id="rate" inputmode="decimal" style="max-width:140px"></dd></div>
+<p class="small mute" id="ratenote"></p>
+<div class="chips" id="chips"></div>
+<p class="small mute">Card tip: when a terminal asks "pay in USD or EUR?", choose EUR. The dollar option adds a markup.</p>
+</div>
+<h2 style="margin-top:28px">Weather by stop</h2>
+<div class="grid" id="wxall"></div>
+<h2 style="margin-top:28px">My private notes</h2>
+<div class="card"><p class="small mute" style="margin-top:0">Saved only in this browser on this device, never shared. A good place for hotel PINs and anything you would not want on the family page.</p><label for="notes">Notes</label><textarea id="notes" rows="6"></textarea><p class="small mute" id="saved"></p></div>
+</section>
+</main>
+<footer>Draft itinerary updated Aug 12, 2026. Weather shows live forecasts when this page is hosted with internet access, otherwise December averages. Ask Randy for changes.</footer>
+<script>
+{
+const Q=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
+const DIR=(o,d)=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d);
+const tel=n=>'tel:'+n.replace(/[^+\d]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const CITIES={
+ mad:{n:'Madrid',lat:40.4275,lon:-3.6955,hi:52,lo:37,rain:'6 rainy days'},
+ gra:{n:'Granada',lat:37.1775,lon:-3.6005,hi:55,lo:36,rain:'5 rainy days, cold nights'},
+ ron:{n:'Ronda',lat:36.7409,lon:-5.1646,hi:55,lo:41,rain:'7 rainy days, breezy on the gorge'},
+ sev:{n:'Sevilla',lat:37.3846,lon:-5.9890,hi:63,lo:45,rain:'6 rainy days, sunniest stop'}
+};
+const STAYS={
+ gra:{name:'Gar Anat Boutique Hotel',city:'gra',addr:'Placeta de los Peregrinos, 1, 18009 Granada, Spain',ph:'+34 958 225 528',conf:'6545404577',nights:'Dec 11 (1 night)',ci:'Check-in 3:00 pm',rooms:'Two rooms: Randy (deluxe double), Cliff (double with spa bath)',meal:'Breakfast included',park:'Go to the hotel first; staff assign a parking space (extra fee)',cancel:'Free cancellation through Dec 7',cost:'$580.79 total'},
+ ron:{name:'Hotel Montelirio',city:'ron',addr:'Calle Tenorio, 8, 29400 Ronda, Málaga, Spain',ph:'+34 952 873 855',conf:'6776146806',nights:'Dec 12 to 13 (2 nights)',ci:'Check-in 2:00 pm',rooms:'Two rooms, queen beds with views (Randy, Cliff)',meal:'Breakfast included',park:'Parking space requested (extra fee)',cancel:'Free cancellation through Dec 9',cost:'$1,062.62 total'},
+ sev:{name:'Hotel Casa del Poeta',city:'sev',addr:'Calle Don Carlos Alonso Chaparro, 3, 41004 Sevilla, Spain',ph:'+34 954 213 868',conf:'5663516689',nights:'Dec 14 to 16 (3 nights)',ci:'Check-in 2:00 pm',rooms:'Two doubles, queen beds, courtyard views (Randy, Cliff)',meal:'Breakfast NOT included',park:'Public parking at Plaza Santa Cruz, 2 min walk (extra fee)',cancel:'Free cancellation through Dec 9',cost:'$1,421.64 total'},
+ mad:{name:'Hotel Sardinero Madrid',city:'mad',addr:'Plaza de Alonso Martínez, 3, 28004 Madrid, Spain',ph:'+34 912 062 160',conf:'5510696618',nights:'Dec 17 to 20 (4 nights)',ci:'Check-in 3:00 pm',rooms:'Three rooms: couples in premium doubles with king bed and balcony; Maddie in a standard double, courtyard view',meal:'Breakfast included',park:'No car needed; Metro Alonso Martínez at the door',cancel:'Free cancellation through Dec 15; €245 deposit already taken',cost:'$3,283.00 total'}
+};
+const CAR={addr:'Madrid-Barajas Airport Terminal 4, Llegadas, 28042 Madrid',ph:'+34 871 180 192'};
+const ALH='Calle Real de la Alhambra, s/n, 18009 Granada, Spain';
+
+const PEOPLE=[
+ {n:'Randy',r:'Trip organizer',c:'#16328a',f:[['Out','Dec 10 · Delta DL 108 · ATL 7:45 pm to MAD 9:55 am (Dec 11)'],['Conf','GEAOR6 (with Ronda)'],['Seats','Pending'],['Home','Dec 21 · Delta DL 109 · MAD to ATL, arrives 4:04 pm'],['Rooms','Booked in Randy\'s name at all four hotels']],warn:'Draft lists DL 109 departing 11:55 PM. With a 4:04 pm Atlanta arrival it is almost certainly 11:55 AM. Confirm in the Fly Delta app.'},
+ {n:'Ronda',r:'Traveling with Randy',c:'#b4492b',f:[['Out','Dec 10 · Delta DL 108 · ATL 7:45 pm to MAD 9:55 am'],['Conf','GEAOR6 (with Randy)'],['Seats','Pending'],['Home','Dec 21 · Delta DL 109 · MAD to ATL, arrives 4:04 pm']]},
+ {n:'Cliff',r:'Driver and Spanish speaker',c:'#0f7a6c',f:[['Out','Dec 10 · AA 1769 BNA 2:50 pm to PHL 5:53 pm · seats 15B/15C'],['Connect','AA 740 PHL 7:50 pm to MAD 8:55 am (Dec 11) · seats 22D/22E'],['Conf','HZCVHE (with Mary)'],['Car','Sixt booking 9734664104'],['Holds','Alhambra PDF tickets'],['Home','Dec 21 · AA 749 MAD 12:40 pm to CLT 4:10 pm · AA 5198 CLT 6:00 pm to BNA 6:38 pm']]},
+ {n:'Mary',r:'Traveling with Cliff',c:'#7a3fa3',f:[['Out','Dec 10 · AA 1769 + AA 740 via Philadelphia'],['Conf','HZCVHE (with Cliff)'],['Home','Dec 21 · AA 749 + AA 5198 via Charlotte (seats 31A-C, 14A/C/D shared with Maddie)']]},
+ {n:'Maddie',r:'Semester abroad in Sevilla',c:'#c98a00',f:[['Program','Last class Dec 10 · exams Dec 11 to 16'],['Move-out','By noon Thu Dec 17, then rides to Madrid with the group'],['Madrid','Own room at Hotel Sardinero, Dec 17 to 21'],['Home','Dec 21 · AA 749 + AA 5198 with Cliff and Mary']]}
+];
+
+// t=time, h=headline, d=detail, w=who, m=map link, k=kind
+const DAYS=[
+ {d:'2026-12-10',city:null,label:'Departure day',items:[
+  {t:'2:50 pm',h:'Cliff & Mary depart Nashville',d:'AA 1769 to Philadelphia, arrives 5:53 pm. Seats 15B, 15C.',w:'Cliff, Mary'},
+  {t:'7:45 pm',h:'Randy & Ronda depart Atlanta',d:'Delta DL 108 overnight to Madrid. Conf GEAOR6.',w:'Randy, Ronda'},
+  {t:'7:50 pm',h:'Cliff & Mary depart Philadelphia',d:'AA 740 overnight to Madrid. Seats 22D, 22E. Conf HZCVHE.',w:'Cliff, Mary'},
+  {t:'All day',h:'Maddie finishes classes in Sevilla',d:'Last day of class.',w:'Maddie'}]},
+ {d:'2026-12-11',city:'gra',stay:'gra',label:'Arrive Madrid, drive to Granada',items:[
+  {t:'8:55 am',h:'Cliff & Mary land at Madrid T4',d:'AA 740.',w:'Cliff, Mary'},
+  {t:'9:55 am',h:'Randy & Ronda land at Madrid T4',d:'DL 108.',w:'Randy, Ronda'},
+  {t:'10:30 am',h:'Pick up rental car, Sixt T4',d:'Car rental area in Terminal 4. VW Caddy Maxi or similar, 7 seats, automatic, full coverage. Booking 9734664104.',m:Q(CAR.addr),w:'All four',k:'booked'},
+  {t:'11:00 am',h:'Drive to Granada (about 4 hours)',d:'Stop for lunch on the A-4. Go to the hotel first for the parking assignment.',m:DIR(CAR.addr,STAYS.gra.addr)},
+  {t:'3:00 pm',h:'Check in, Gar Anat Boutique Hotel',d:'Conf 6545404577. Evening: walk Plaza Nueva and the Albaicín viewpoint (Mirador de San Nicolás) for Alhambra at sunset.',m:Q(STAYS.gra.addr),k:'booked'},
+  {t:'All day',h:'Maddie: exams begin',d:'Exams Dec 11 to 16.',w:'Maddie'}]},
+ {d:'2026-12-12',city:'ron',stay:'ron',label:'Alhambra, then Ronda',items:[
+  {t:'9:15 am',h:'Arrive at the Alhambra',d:'Bring every passport; tickets are tied to passport numbers. Allow 30+ min to walk to the Nasrid Palaces gate.',m:Q(ALH)},
+  {t:'10:00 am',h:'Nasrid Palaces entry',d:'Booking ref H0MRWFK/2 · Order 2056210MRWFK. Cliff has the PDF tickets. Entry time is strict.',m:Q(ALH),k:'booked'},
+  {t:'1:30 pm',h:'Drive to Ronda (about 2 hours)',d:'Mountain road on the last stretch; daylight driving recommended.',m:DIR(STAYS.gra.addr,STAYS.ron.addr)},
+  {t:'3:30 pm',h:'Check in, Hotel Montelirio',d:'Conf 6776146806. Rooms overlook the El Tajo gorge.',m:Q(STAYS.ron.addr),k:'booked'}]},
+ {d:'2026-12-13',city:'ron',stay:'ron',label:'Ronda free day',items:[
+  {t:'Morning',h:'Puente Nuevo and the gorge',d:'Walk the bridge, then down the path to the Mirador de Aldehuela and Arco de Felipe V.',m:Q('Puente Nuevo, Ronda'),k:'idea'},
+  {t:'Midday',h:'Arab Baths and Old Town',d:'13th-century baths below the old quarter. Lunch in La Ciudad.',m:Q('Baños Árabes, Ronda'),k:'idea'},
+  {t:'Afternoon',h:'Plaza de Toros and Alameda del Tajo',d:'Historic bullring and museum; cliff-edge park at sunset.',m:Q('Plaza de Toros de Ronda'),k:'idea'}]},
+ {d:'2026-12-14',city:'sev',stay:'sev',label:'Drive to Sevilla',items:[
+  {t:'10:30 am',h:'Drive to Sevilla (about 1.5 to 2 hours)',d:'Park at Plaza Santa Cruz public lot, 2 minutes from the hotel. Old Town streets are narrow; Cliff drives.',m:DIR(STAYS.ron.addr,'Parking Plaza Santa Cruz, Sevilla')},
+  {t:'2:00 pm',h:'Check in, Hotel Casa del Poeta',d:'Conf 5663516689. Breakfast is not included.',m:Q(STAYS.sev.addr),k:'booked'},
+  {t:'Evening',h:'Santa Cruz quarter and Christmas lights',d:'Tapas around Calle Mateos Gago. See Maddie when her exam schedule allows.',k:'idea'}]},
+ {d:'2026-12-15',city:'sev',stay:'sev',label:'Sevilla',items:[
+  {t:'Morning',h:'Real Alcázar',d:'Book timed entry ahead on the official site; December slots still sell out.',m:Q('Real Alcázar de Sevilla'),k:'idea'},
+  {t:'Afternoon',h:'Cathedral and Giralda tower',d:'Ramp climb to the top, no stairs. Book online to skip the line.',m:Q('Catedral de Sevilla'),k:'idea'},
+  {t:'Evening',h:'Flamenco show',d:'Small venues in Santa Cruz and Triana; reserve a day ahead.',k:'idea'}]},
+ {d:'2026-12-16',city:'sev',stay:'sev',label:'Sevilla',items:[
+  {t:'Morning',h:'Plaza de España and María Luisa Park',d:'Tiled province alcoves; easy walk from the hotel.',m:Q('Plaza de España, Sevilla'),k:'idea'},
+  {t:'Afternoon',h:'Christmas markets',d:'Feria del Belén near the Cathedral and Plaza Nueva craft fair.',m:Q('Plaza Nueva, Sevilla'),k:'idea'},
+  {t:'All day',h:'Maddie: last exams',d:'Help her stage bags for the next morning.',w:'Maddie'}]},
+ {d:'2026-12-17',city:'mad',stay:'mad',label:'Maddie moves out, drive to Madrid',alert:'Tight timing: Maddie must be out by noon, the drive is about 5 hours, and the car is due at T4 by 4:00 pm. Plan to load up by 10:30 am, or ask Sixt now about a later return.',items:[
+  {t:'By 10:30 am',h:'Maddie moves out, load the car',d:'Program move-out deadline is noon.',w:'Maddie, Cliff, Mary'},
+  {t:'10:45 am',h:'Drive to Madrid airport (about 5 hours)',d:'Fuel up before the airport; return with the agreed fuel level.',m:DIR(STAYS.sev.addr,CAR.addr)},
+  {t:'4:00 pm',h:'Return car at Sixt T4',d:'Follow Arrivals, then P4 Parking and Car rental signs. Booking 9734664104.',m:Q(CAR.addr),k:'booked'},
+  {t:'5:00 pm',h:'Taxi to Hotel Sardinero, check in',d:'About 25 to 35 minutes. Conf 5510696618. Three rooms incl. Maddie.',m:Q(STAYS.mad.addr),k:'booked'}]},
+ {d:'2026-12-18',city:'mad',stay:'mad',label:'Madrid',items:[
+  {t:'Morning',h:'Prado Museum',d:'Timed tickets online. Retiro Park next door after.',m:Q('Museo del Prado'),k:'idea'},
+  {t:'Evening',h:'Barrio de las Letras tapas',d:'Short Metro ride or 20 min walk south of the hotel.',k:'idea'}]},
+ {d:'2026-12-19',city:'mad',stay:'mad',label:'Madrid',items:[
+  {t:'Morning',h:'Royal Palace',d:'Book online; closed for official events with little notice.',m:Q('Palacio Real de Madrid'),k:'idea'},
+  {t:'Afternoon',h:'Plaza Mayor Christmas market',d:'Then chocolate con churros at San Ginés.',m:Q('Plaza Mayor, Madrid'),k:'idea'}]},
+ {d:'2026-12-20',city:'mad',stay:'mad',label:'Madrid, last full day',items:[
+  {t:'Day',h:'Open day',d:'Options: day trip by train to Toledo or Segovia, or Mercado de San Miguel and shopping. Pack and check in for flights tonight.',k:'idea'}]},
+ {d:'2026-12-21',city:'mad',label:'Fly home',alert:'Confirm Delta DL 109 departure time. The draft says 11:55 PM, which does not fit a 4:04 pm Atlanta arrival.',items:[
+  {t:'9:00 am',h:'Taxi to Madrid airport T4',d:'Check out by 9 am for midday departures.',m:DIR(STAYS.mad.addr,CAR.addr)},
+  {t:'11:55 am?',h:'Randy & Ronda: Delta DL 109 to Atlanta',d:'Arrives 4:04 pm.',w:'Randy, Ronda'},
+  {t:'12:40 pm',h:'Cliff, Mary & Maddie: AA 749 to Charlotte',d:'Seats 31A, 31B, 31C. Arrives 4:10 pm, then AA 5198 at 6:00 pm (seats 14A, 14C, 14D), Nashville 6:38 pm.',w:'Cliff, Mary, Maddie'}]}
+];
+
+const SIGHTS=[
+ {n:'Alhambra and Nasrid Palaces',c:'gra',a:ALH,k:'booked',r:'Ref H0MRWFK/2 · Order 2056210MRWFK',t:'Sat Dec 12, Nasrid Palaces 10:00 am',d:'Moorish palace-fortress above Granada: carved stucco halls, the Court of the Lions, the Generalife gardens. Allow 3 to 4 hours. Passports required at the gate.'},
+ {n:'Puente Nuevo and El Tajo',c:'ron',a:'Puente Nuevo, Ronda',d:'The 1793 bridge spans a gorge about 120 m deep, joining the old and new towns. Best views from the Mirador de Aldehuela and the path below the bridge.'},
+ {n:'Baños Árabes, Ronda',c:'ron',a:'Baños Árabes, Ronda',d:'Among the best preserved Moorish bathhouses in Spain, at the bottom of the old quarter.'},
+ {n:'Plaza de Toros de Ronda',c:'ron',a:'Plaza de Toros de Ronda',d:'One of the oldest bullrings in Spain, with a small museum. Open daily.'},
+ {n:'Real Alcázar de Sevilla',c:'sev',a:'Real Alcázar de Sevilla',d:'Mudéjar royal palace with tiled courtyards and gardens, 2 minutes from the hotel. Book timed entry.'},
+ {n:'Sevilla Cathedral and Giralda',c:'sev',a:'Catedral de Sevilla',d:'Largest Gothic cathedral in the world, tomb of Columbus; the Giralda is a former minaret climbed by ramps.'},
+ {n:'Plaza de España, Sevilla',c:'sev',a:'Plaza de España, Sevilla',d:'1929 semicircular plaza with a canal and tiled alcoves for each Spanish province.'},
+ {n:'Museo del Prado',c:'mad',a:'Museo del Prado',d:'Velázquez, Goya and El Greco. Plan 3 hours; free entry the last two hours of the day draws long lines.'},
+ {n:'Palacio Real de Madrid',c:'mad',a:'Palacio Real de Madrid',d:'Official royal residence with lavish state rooms and the Royal Armoury.'},
+ {n:'Plaza Mayor Christmas Market',c:'mad',a:'Plaza Mayor, Madrid',d:'Traditional December market of nativity figures and decorations under the arcades.'}
+];
+
+const CONSUL=[
+ {n:'U.S. Embassy Madrid',a:'Calle Serrano, 75, 28006 Madrid',ph:[['Citizen services','+34 915 872 240'],['After-hours emergency','+34 915 872 200']],x:'Ask for the duty officer after hours. Lost passport replacement is done here.'},
+ {n:'U.S. Consular Agency Sevilla',a:'Plaza Nueva, 8 duplicado, 2nd floor, Office E-2 No. 4, 41001 Sevilla',ph:[['Office','+34 954 218 751']],x:'Limited services, weekday mornings, by appointment. Call first.'},
+ {n:'U.S. Consular Agency Fuengirola (Málaga)',a:'Avenida Juan Gómez "Juanito", 8, Edificio Lucía 1º-C, 29640 Fuengirola',ph:[['Office','+34 952 474 891']],x:'Nearest office to Ronda. Limited services, weekday mornings.'},
+ {n:'State Dept. Overseas Citizens Services',a:'Washington, DC (24 hours)',ph:[['From overseas','+1 202 501 4444'],['From the U.S.','+1 888 407 4747']],x:'For families at home who cannot reach a traveler.'}
+];
+const HOSP=[
+ {n:'Hospital Universitario Virgen de las Nieves',c:'gra',a:'Avenida de las Fuerzas Armadas, 2, 18014 Granada',ph:'+34 958 020 000'},
+ {n:'Hospital de la Serranía',c:'ron',a:'Carretera Ronda–San Pedro de Alcántara, km 2, 29400 Ronda',ph:'+34 951 065 000'},
+ {n:'Hospital Universitario Virgen del Rocío',c:'sev',a:'Avenida Manuel Siurot, s/n, 41013 Sevilla',ph:'+34 955 012 000'},
+ {n:'Hospital Universitario La Paz',c:'mad',a:'Paseo de la Castellana, 261, 28046 Madrid',ph:'+34 917 277 000'}
+];
+
+// ---------- helpers ----------
+const fmt=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const spainToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const live={};
+
+// ---------- map ----------
+const P=(lat,lon)=>[16+(lon+6.4)/3.3*288,18+(40.8-lat)/4.4*305];
+function drawMap(cur){
+ const pts=[['mad','Madrid'],['gra','Granada'],['ron','Ronda'],['sev','Sevilla']].map(([k,n])=>{const c=CITIES[k];const[x,y]=P(c.lat,c.lon);return{k,n,x,y}});
+ const byK=Object.fromEntries(pts.map(p=>[p.k,p]));
+ const path=['mad','gra','ron','sev','mad'].map((k,i)=>(i?'L':'M')+byK[k].x.toFixed(1)+' '+byK[k].y.toFixed(1)).join(' ');
+ const lab={mad:[10,4,'start'],gra:[-4,26,'middle'],ron:[0,24,'middle'],sev:[0,-14,'middle']};
+ document.getElementById('map').innerHTML=
+ '<path d="M30 70 Q90 8 230 14 Q310 40 305 140 L300 330 L10 330 L14 200 Q20 120 30 70Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/>'+
+ '<path d="'+path+'" fill="none" stroke="#f2a900" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>'+
+ pts.map(p=>{const on=p.k===cur,[dx,dy,an]=lab[p.k];return(on?'<circle class="pin" cx="'+p.x+'" cy="'+p.y+'" r="16" fill="#f2a900" opacity=".35"/>':'')+
+ '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(on?8:6)+'" fill="'+(on?'#f2a900':'#fff')+'" stroke="#16328a" stroke-width="2"/>'+
+ '<text x="'+(p.x+dx)+'" y="'+(p.y+dy)+'" text-anchor="'+an+'" fill="#fff" font-family="Sora,sans-serif" font-size="17" font-weight="700">'+p.n+'</text>'}).join('');
+}
+
+// ---------- now card ----------
+function renderNow(){
+ const t=spainToday(),first=DAYS[0].d,last=DAYS[DAYS.length-1].d,el=document.getElementById('now');
+ let cur=null,html;
+ if(t<first){const n=Math.round((new Date(first)-new Date(t))/864e5);html='<b>'+n+' day'+(n==1?'':'s')+' to go</b><div class="big">Departure Thu Dec 10</div><div class="small">First stop: Granada, Dec 11</div>'}
+ else if(t>last){html='<b>Trip complete</b><div class="big">Everyone home Dec 21</div>'}
+ else{const d=DAYS.find(x=>x.d===t)||DAYS[0];cur=d.city;const s=d.stay&&STAYS[d.stay];
+  html='<b>Today in Spain · '+fmt(d.d)+'</b><div class="big">'+esc(d.label)+'</div>'+(s?'<div class="small">Tonight: '+esc(s.name)+', '+CITIES[s.city].n+' · <a style="color:#fff" href="'+Q(s.addr)+'">Map</a></div>':'<div class="small">Travel day</div>')}
+ el.innerHTML=html;drawMap(cur);
+}
+
+// ---------- tabs ----------
+const TABS=[['schedule','Schedule'],['people','Travelers'],['stays','Stays'],['sights','Sights'],['help','Emergency'],['tools','Money & weather']];
+const tabsEl=document.getElementById('tabs');
+tabsEl.innerHTML=TABS.map(([k,n])=>'<button role="tab" data-t="'+k+'" aria-selected="false">'+n+'</button>').join('');
+function show(k){if(!TABS.some(t=>t[0]===k))k='schedule';TABS.forEach(([x])=>{document.getElementById('v-'+x).hidden=x!==k});tabsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k))}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.t}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+// ---------- schedule ----------
+let sel=DAYS.findIndex(x=>x.d===spainToday());if(sel<0)sel=spainToday()>DAYS[DAYS.length-1].d?DAYS.length-1:0;
+function wxLine(cityKey,iso){
+ const c=CITIES[cityKey],L=live[cityKey]&&live[cityKey][iso];
+ if(L)return'<div class="wx"><span class="t">'+Math.round(L.hi)+'° / '+Math.round(L.lo)+'°F</span><span class="small">'+esc(c.n)+' forecast · '+L.p+'% chance of rain</span></div>';
+ return'<div class="wx"><span class="t">'+c.hi+'° / '+c.lo+'°F</span><span class="small">'+esc(c.n)+' December average · '+esc(c.rain)+' · <a href="https://www.google.com/search?q='+encodeURIComponent('weather '+c.n+' Spain')+'">Live forecast</a></span></div>';
+}
+function renderDays(){
+ const t=spainToday();
+ document.getElementById('days').innerHTML=DAYS.map((d,i)=>{const dt=new Date(d.d+'T12:00:00');return'<button data-i="'+i+'" aria-pressed="'+(i===sel)+'" class="'+(d.d===t?'today':'')+'">'+dt.toLocaleDateString('en-US',{weekday:'short'})+'<b>'+dt.getDate()+'</b></button>'}).join('');
+ const d=DAYS[sel],s=d.stay&&STAYS[d.stay];
+ document.getElementById('day').innerHTML=
+ '<div class="dayhead"><div><h2 style="margin:0">'+esc(d.label)+'</h2><div class="mute">'+fmt(d.d)+' · Day '+(sel+1)+' of '+DAYS.length+'</div></div>'+(d.city?wxLine(d.city,d.d):'')+'</div>'+
+ (d.alert?'<div class="alert"><b>Heads up:</b> '+esc(d.alert)+'</div>':'')+
+ '<ul class="tl">'+d.items.map(it=>'<li><div class="time">'+esc(it.t)+'</div><div><h3>'+esc(it.h)+' '+(it.k==='booked'?'<span class="tag">Booked</span>':it.k==='idea'?'<span class="small idea">Idea</span>':'')+'</h3><div>'+esc(it.d)+'</div>'+
+  (it.w?'<span class="who">'+esc(it.w)+'</span>':'')+(it.m?'<div class="btns"><a class="btn" href="'+it.m+'">Google Maps</a></div>':'')+'</div></li>').join('')+'</ul>'+
+ (s?'<div class="card" style="margin-top:14px"><div class="mute small">Tonight</div><h3>'+esc(s.name)+'</h3><div>'+esc(s.addr)+'</div><div class="small mute">Conf '+esc(s.conf)+' · '+esc(s.meal)+'</div><div class="btns"><a class="btn fill" href="'+Q(s.addr)+'">Map</a><a class="btn" href="'+tel(s.ph)+'">Call '+esc(s.ph)+'</a></div></div>':'');
+}
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;renderDays()}});
+document.addEventListener('keydown',e=>{if(document.getElementById('v-schedule').hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&sel<DAYS.length-1){sel++;renderDays()}if(e.key==='ArrowLeft'&&sel>0){sel--;renderDays()}});
+
+// ---------- people, stays, sights, help ----------
+const kv=rows=>'<dl class="kv">'+rows.map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>';
+document.getElementById('people').innerHTML=PEOPLE.map(p=>'<div class="card" style="border-top:6px solid '+p.c+'"><h3>'+esc(p.n)+'</h3><div class="mute small">'+esc(p.r)+'</div>'+kv(p.f)+(p.warn?'<div class="alert small">'+esc(p.warn)+'</div>':'')+'</div>').join('');
+document.getElementById('stays').innerHTML=['gra','ron','sev','mad'].map(k=>{const s=STAYS[k];return'<div class="card"><div class="mute small">'+CITIES[s.city].n+' · '+esc(s.nights)+'</div><h3>'+esc(s.name)+'</h3>'+kv([['Address',s.addr],['Phone',s.ph],['Conf #',s.conf],['Rooms',s.rooms],['Arrival',s.ci],['Meals',s.meal],['Parking',s.park],['Cancel',s.cancel],['Cost',s.cost]])+'<div class="btns"><a class="btn fill" href="'+Q(s.addr)+'">Google Maps</a><a class="btn" href="'+tel(s.ph)+'">Call</a></div></div>'}).join('')+
+ '<div class="card"><div class="mute small">Dec 11 to 17</div><h3>Sixt rental car</h3>'+kv([['Booking #','9734664104'],['Pick up','Fri Dec 11, 10:30 am, Madrid T4 car rental area'],['Return','Thu Dec 17 by 4:00 pm, same location'],['Vehicle','VW Caddy Maxi or similar, 7 seats, automatic'],['Coverage','Full coverage, $1,152.77'],['Phone',CAR.ph],['Driver','Cliff']])+'<div class="btns"><a class="btn fill" href="'+Q(CAR.addr)+'">Google Maps</a><a class="btn" href="'+tel(CAR.ph)+'">Call</a></div></div>';
+document.getElementById('sights').innerHTML=SIGHTS.map(s=>'<div class="card"><div class="mute small">'+CITIES[s.c].n+'</div><h3>'+esc(s.n)+' '+(s.k==='booked'?'<span class="tag">Booked</span>':'<span class="small idea">Idea</span>')+'</h3>'+(s.r?kv([['When',s.t],['Reference',s.r]]):'')+'<p style="margin:6px 0 0">'+esc(s.d)+'</p><div class="btns"><a class="btn" href="'+Q(s.a)+'">Google Maps</a></div></div>').join('');
+document.getElementById('consul').innerHTML=CONSUL.map(c=>'<div class="card"><h3>'+esc(c.n)+'</h3><div>'+esc(c.a)+'</div>'+kv(c.ph)+'<div class="small mute">'+esc(c.x)+'</div><div class="btns">'+c.ph.map(([l,n])=>'<a class="btn" href="'+tel(n)+'">Call '+esc(l.toLowerCase())+'</a>').join('')+(c.a.includes('Washington')?'':'<a class="btn" href="'+Q(c.a)+'">Map</a>')+'</div></div>').join('');
+document.getElementById('hosp').innerHTML=HOSP.map(h=>'<div class="card"><div class="mute small">'+CITIES[h.c].n+'</div><h3>'+esc(h.n)+'</h3><div>'+esc(h.a)+'</div><div class="small">Main line '+esc(h.ph)+'</div><div class="btns"><a class="btn fill" href="'+Q(h.a)+'">Directions</a><a class="btn" href="'+tel(h.ph)+'">Call</a></div></div>').join('');
+
+// ---------- weather ----------
+function renderWxAll(){
+ document.getElementById('wxall').innerHTML=['gra','ron','sev','mad'].map(k=>{const c=CITIES[k],days=DAYS.filter(d=>d.city===k);
+  return'<div class="card"><h3>'+c.n+'</h3><table><tbody>'+days.map(d=>{const L=live[k]&&live[k][d.d];return'<tr><td>'+fmt(d.d)+'</td><td class="r">'+(L?Math.round(L.hi)+'° / '+Math.round(L.lo)+'°':c.hi+'° / '+c.lo+'°')+'</td><td class="r small mute">'+(L?L.p+'% rain':'avg')+'</td></tr>'}).join('')+'</tbody></table><div class="btns"><a class="btn" href="https://www.google.com/search?q='+encodeURIComponent('weather '+c.n+' Spain')+'">Live forecast</a></div></div>'}).join('');
+}
+async function loadWx(){
+ for(const k of Object.keys(CITIES)){const c=CITIES[k],ds=DAYS.filter(d=>d.city===k).map(d=>d.d);
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=Europe%2FMadrid&forecast_days=16');
+   if(!r.ok)continue;const j=await r.json();live[k]={};j.daily.time.forEach((t,i)=>{if(ds.includes(t))live[k][t]={hi:j.daily.temperature_2m_max[i],lo:j.daily.temperature_2m_min[i],p:j.daily.precipitation_probability_max[i]??0}})}catch(e){}}
+ renderDays();renderWxAll();
+}
+
+// ---------- currency ----------
+const eur=document.getElementById('eur'),usd=document.getElementById('usd'),rate=document.getElementById('rate'),res=document.getElementById('res'),note=document.getElementById('ratenote');
+let R=parseFloat(store.get('rate'))||1.16,dir='e';
+rate.value=R;note.textContent=store.get('rateSrc')||'Default rate set Nov 27, 2026 (about $1.16 per euro). Edit it to match your bank.';
+const num=v=>parseFloat(String(v).replace(/,/g,''))||0;
+const money=(v,c)=>v.toLocaleString('en-US',{style:'currency',currency:c,maximumFractionDigits:2});
+function conv(){if(dir==='e'){const e=num(eur.value);usd.value=(e*R).toFixed(2);res.textContent=money(e,'EUR')+' = '+money(e*R,'USD')}else{const u=num(usd.value);eur.value=(u/R).toFixed(2);res.textContent=money(u,'USD')+' = '+money(u/R,'EUR')}}
+eur.addEventListener('input',()=>{dir='e';conv()});usd.addEventListener('input',()=>{dir='u';conv()});
+rate.addEventListener('input',()=>{const v=num(rate.value);if(v>0.5&&v<2){R=v;store.set('rate',v);store.set('rateSrc','Rate you entered on this device.');note.textContent='Rate you entered on this device.';conv()}});
+document.getElementById('swap').addEventListener('click',()=>{dir=dir==='e'?'u':'e';(dir==='e'?eur:usd).focus();conv()});
+document.getElementById('chips').innerHTML=[5,10,20,50,100,250].map(v=>'<button data-v="'+v+'">€'+v+'</button>').join('');
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dir='e';eur.value=b.dataset.v;conv()}});
+async function loadRate(){if(store.get('rateSrc')==='Rate you entered on this device.')return;try{const r=await fetch('https://api.frankfurter.app/latest?from=EUR&to=USD');if(!r.ok)return;const j=await r.json();if(j.rates&&j.rates.USD){R=j.rates.USD;rate.value=R.toFixed(4);note.textContent='Live European Central Bank reference rate for '+j.date+'.';conv()}}catch(e){}}
+conv();
+
+// ---------- notes ----------
+const notes=document.getElementById('notes'),saved=document.getElementById('saved');
+notes.value=store.get('notes')||'';let nt;
+notes.addEventListener('input',()=>{clearTimeout(nt);nt=setTimeout(()=>{store.set('notes',notes.value);saved.textContent='Saved on this device.'},400)});
+
+// ---------- start ----------
+renderNow();renderDays();renderWxAll();show(location.hash.slice(1));loadWx();loadRate();
+setInterval(renderNow,6e5);
+}
+</script>
+</body>
+</html>
